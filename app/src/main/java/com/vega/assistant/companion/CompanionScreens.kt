@@ -1,6 +1,12 @@
 package com.vega.assistant.companion
 
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import kotlinx.coroutines.async
 import androidx.compose.ui.graphics.asImageBitmap
 import android.app.Activity
@@ -1661,10 +1667,10 @@ fun VideoCallView(vm: CompanionViewModel, level: Float, status: String, onEnd: (
     }
     LaunchedEffect(Unit) { frames = load(); if (vm.prepareFrames()) frames = load() }
     LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay((2500..5500).random().toLong()); blink = true; kotlinx.coroutines.delay(140); blink = false } }
-    val sway by androidx.compose.animation.core.rememberInfiniteTransition(label = "sway").animateFloat(
-        -1f, 1f, androidx.compose.animation.core.infiniteRepeatable(
-            androidx.compose.animation.core.tween(3500, easing = androidx.compose.animation.core.LinearEasing),
-            androidx.compose.animation.core.RepeatMode.Reverse), label = "s")
+    val sway by rememberInfiniteTransition(label = "sway").animateFloat(
+        -1f, 1f, infiniteRepeatable(
+            tween(3500, easing = LinearEasing),
+            RepeatMode.Reverse), label = "s")
     val img = when {
         blink && frames["blink"] != null -> frames["blink"]
         level > 0.3f && frames["open"] != null -> frames["open"]
